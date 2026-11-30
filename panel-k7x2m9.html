@@ -63,8 +63,8 @@ h1{font-size:22px;font-weight:800}
 .ph img,.row img{cursor:pointer}
 @media(max-width:520px){#photoViewer{padding:12px}#photoViewerImg{max-width:94vw;max-height:82vh}#photoViewer .pvBtn{width:42px;height:42px;font-size:24px;line-height:42px}#photoViewerPrev{left:8px}#photoViewerNext{right:8px}}
 
-#login,#app,#formBox,#setBox{display:none}
-#login.show,#app.show,#formBox.show,#setBox.show{display:block}
+#login,#app,#formBox,#setBox,#leadBox{display:none}
+#login.show,#app.show,#formBox.show,#setBox.show,#leadBox.show{display:block}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:13px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}#toast.err{border-color:var(--red)}
 .chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
@@ -119,6 +119,19 @@ h1{font-size:22px;font-weight:800}
   #toast{bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);text-align:center}
   #saveBtn,#saveSetBtn{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 }
+
+.lead{background:var(--card);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.lead .lh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.lead .lt{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--accent);color:#0b0b0b}
+.lead .lt.avito{background:#35b6ff;color:#001018}.lead .lt.contact{background:#8a8a85;color:#0b0b0b}
+.lead .lb{margin-top:7px;font-size:13px;line-height:1.5;white-space:pre-line;word-break:break-word}
+.lead .lm{margin-top:6px;font-size:11px;color:var(--muted)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.srcs span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12px}
+.lbar{display:flex;gap:8px;margin:10px 0}.lbar select{flex:1}
+details.setup{background:var(--card);border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.6}
+details.setup summary{cursor:pointer;font-weight:700}
+details.setup ol{margin:8px 0 0 18px}
+details.setup pre{background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:230px;font-size:11px;margin-top:8px;white-space:pre;line-height:1.45}
 </style>
 </head>
 <body>
@@ -143,6 +156,7 @@ h1{font-size:22px;font-weight:800}
   <div class="tabs">
     <button class="tab on" id="tabP" onclick="tab('p')">Товары</button>
     <button class="tab" id="tabS" onclick="tab('s')">Настройки сайта</button>
+    <button class="tab" id="tabL" onclick="tab('l')">Заявки</button>
   </div>
 
   <div id="listBox">
@@ -230,6 +244,29 @@ h1{font-size:22px;font-weight:800}
     <button class="btn" id="saveSetBtn" onclick="saveSettings()">Сохранить настройки</button>
     <div class="hint">Изменения появляются на сайте через 1–2 минуты после сохранения.</div>
   </div>
+  <div id="leadBox">
+    <h1>Заявки с сайта</h1>
+    <div class="admin-note">Здесь видно, кто на сайте нажал «Оформить» (WhatsApp, Telegram, VK), перешёл на Авито или нажал на контакт, и с какого источника пришёл (Яндекс Директ, Авито, напрямую). Это нажатия на кнопки, а не подтверждённые покупки: сам заказ приходит вам в мессенджер.</div>
+    <label>Адрес скрипта Google (оканчивается на /exec)</label>
+    <input id="lUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    <label>Секретное слово (то же, что в скрипте)</label>
+    <input id="lKey" type="password" placeholder="например: моё-слово-123" autocomplete="off">
+    <button class="btn" onclick="leadsSave()">Сохранить и загрузить заявки</button>
+    <div id="lStat"></div>
+    <div class="lbar"><select id="lType" onchange="leadsRender()"><option value="all">Все события</option><option value="order">Нажали «Оформить»</option><option value="avito">Переходы на Авито</option><option value="contact">Контакты</option></select><button class="btn sec sm" onclick="leadsLoad()">Обновить</button></div>
+    <div id="lList"></div>
+    <details class="setup"><summary>Как подключить (один раз, 5 минут)</summary>
+      <ol>
+        <li>Откройте sheets.google.com и создайте пустую таблицу, назовите «Заявки BRENDSHOP».</li>
+        <li>В таблице: «Расширения» → «Apps Script». Удалите всё, что там есть, вставьте код ниже и замените секретное слово на своё.</li>
+        <li>Нажмите «Начать развёртывание» → «Новое развёртывание» → тип «Веб-приложение». Выполнять от имени: «Я». Доступ: «Все». Подтвердите доступ к аккаунту Google.</li>
+        <li>Скопируйте адрес, который оканчивается на /exec, и вставьте выше вместе с секретным словом. Нажмите «Сохранить».</li>
+      </ol>
+      <pre id="lCode"></pre>
+      <button class="btn sec sm" style="margin-top:8px" onclick="copyLeadCode()">Скопировать код</button>
+      <div class="hint">Если позже измените код скрипта, нужно снова сделать «Новое развёртывание» и вставить новый адрес.</div>
+    </details>
+  </div>
 </div>
 </div>
 <div id="photoViewer" aria-hidden="true">
@@ -306,10 +343,12 @@ async function login(){
 function logout(){localStorage.removeItem('bs_admin_token');location.reload()}
 
 function tab(t){
-  $('tabP').classList.toggle('on',t==='p');$('tabS').classList.toggle('on',t==='s');
+  $('tabP').classList.toggle('on',t==='p');$('tabS').classList.toggle('on',t==='s');$('tabL').classList.toggle('on',t==='l');
   $('listBox').style.display=t==='p'?'block':'none';
   $('setBox').classList.toggle('show',t==='s');
+  $('leadBox').classList.toggle('show',t==='l');
   $('formBox').classList.remove('show');
+  if(t==='l'){leadsFill();leadsLoad()}
 }
 function fillLists(){
   const u=k=>[...new Set(products.map(p=>p[k]).filter(Boolean))];
@@ -652,6 +691,7 @@ $('sLogoFile').onchange=()=>{
 };
 async function saveSettings(){
   const s={discountEnabled:$('sBanner').checked,discountText:$('sText').value.trim(),discountPercent:Math.max(0,Math.min(100,+$('sDiscountPercent').value||20)),discountMinQty:Math.max(1,parseInt($('sDiscountMinQty').value,10)||3),accent:$('sColor').value,sound:$('sSound').checked,about:$('sAbout').value.trim(),howOrder:$('sHow').value.trim(),reviewsLine:$('sReviews').value.trim(),appName:$('sAppName').value.trim()||'BRENDSHOP',appLogoVersion:settings.appLogoVersion||0};
+  if(settings.leadsUrl)s.leadsUrl=settings.leadsUrl;
   const b=$('saveSetBtn');b.disabled=true;b.textContent='Сохраняю…';
   try{
     const logo=$('sLogoFile').files[0];
@@ -673,10 +713,61 @@ async function saveSettings(){
   b.disabled=false;b.textContent='Сохранить настройки';
 }
 
+
+/* ===== вкладка «Заявки» ===== */
+const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель']);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var v = sh_().getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-500).reverse().map(function (r) {\n    return {t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9]};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+let leads=[];
+const LTYPE={order:'Заказ',avito:'Авито',contact:'Контакт'};
+function leadsFill(){$('lUrl').value=settings.leadsUrl||'';$('lKey').value=localStorage.getItem('bs_leads_key')||'';$('lCode').textContent=LEAD_CODE}
+function copyLeadCode(){
+  const done=()=>toast('Код скопирован');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LEAD_CODE).then(done,()=>toast('Не удалось скопировать, выделите код вручную',1))}
+  else{const r=document.createRange();r.selectNodeContents($('lCode'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Код выделен, скопируйте его',0)}
+}
+async function leadsSave(){
+  const url=$('lUrl').value.trim(),key=$('lKey').value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)){toast('Вставьте адрес вида https://script.google.com/macros/s/…/exec',1);return}
+  if(!key){toast('Введите секретное слово',1);return}
+  localStorage.setItem('bs_leads_key',key);
+  if(settings.leadsUrl!==url){
+    try{const s=Object.assign({},settings,{leadsUrl:url});sSha=await saveJSON('settings.json',s,sSha,'leads url');settings=s;toast('Адрес сохранён, сайт начнёт учитывать заявки через 1–2 минуты')}
+    catch(e){toast('Не сохранилось в GitHub: '+e.message,1);return}
+  }
+  leadsLoad();
+}
+async function leadsLoad(){
+  const url=settings.leadsUrl||$('lUrl').value.trim(),key=localStorage.getItem('bs_leads_key')||$('lKey').value.trim();
+  if(!url||!key){$('lStat').innerHTML='';$('lList').innerHTML='<div class="hint">Сначала подключите таблицу (инструкция внизу).</div>';return}
+  $('lList').innerHTML='<div class="hint">Загружаю…</div>';
+  try{
+    const r=await fetch(url+'?key='+encodeURIComponent(key)+'&t='+Date.now());
+    const j=await r.json();
+    if(j.error){$('lStat').innerHTML='';$('lList').innerHTML='<div class="admin-note">Неверное секретное слово. Оно должно совпадать со словом в скрипте.</div>';return}
+    leads=Array.isArray(j.rows)?j.rows:[];leadsRender();
+  }catch(e){$('lStat').innerHTML='';$('lList').innerHTML='<div class="admin-note">Не удалось загрузить. Проверьте адрес скрипта и что в развёртывании доступ «Все».</div>'}
+}
+function leadsRender(){
+  const f=$('lType').value,cnt=t=>leads.filter(x=>x.type===t).length;
+  $('lStat').innerHTML='<div class="stats"><div class="stat"><b>'+cnt('order')+'</b><span>нажали «Оформить»</span></div><div class="stat"><b>'+cnt('avito')+'</b><span>перешли на Авито</span></div><div class="stat"><b>'+cnt('contact')+'</b><span>нажали контакты</span></div></div>';
+  const list=f==='all'?leads:leads.filter(x=>x.type===f);
+  const by={};list.forEach(x=>{const k=x.src||'direct';by[k]=(by[k]||0)+1});
+  const chips=Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<span>'+esc(k)+': <b>'+by[k]+'</b></span>').join('');
+  const rows=list.map(x=>{
+    const d=new Date(x.t),when=isNaN(d)?esc(x.t):d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    let body='';
+    if(x.type==='order')body=esc(x.text||'')+(x.total?'\n<b>Итого: '+esc(x.total)+(/₽/.test(x.total)?'':' ₽')+'</b>':'');
+    else if(x.type==='avito')body=esc(x.product||'Страница Авито');
+    else body=esc(x.channel||'');
+    return '<div class="lead"><div class="lh"><span class="lt '+esc(x.type)+'">'+esc(LTYPE[x.type]||x.type)+(x.channel&&x.type!=='contact'?' · '+esc(x.channel):'')+'</span><span>'+when+'</span></div><div class="lb">'+body+'</div><div class="lm">Источник: '+esc(x.src||'direct')+(x.camp?' · '+esc(x.camp):'')+' · '+esc(x.dev||'')+'</div></div>';
+  }).join('');
+  $('lList').innerHTML=(chips?'<div class="hint">Откуда пришли:</div><div class="srcs">'+chips+'</div>':'')+(rows||'<div class="hint">Пока ничего нет. Заявки появятся после первых нажатий на сайте.</div>');
+}
+
 Object.assign(window,{
   login,logout,tab,renderList,resetFilters,openForm,closeForm,onBadgeSel,setDescTemplate,
   saveProduct,duplicateProduct,toggleSold,moveProduct,delProduct,rmPhoto,mvPhoto,
-  openPhotoViewer,openListPhotoViewer,photoViewerNav,closePhotoViewer,saveSettings
+  openPhotoViewer,openListPhotoViewer,photoViewerNav,closePhotoViewer,saveSettings,
+  leadsSave,leadsLoad,leadsRender,copyLeadCode
 });
 window.addEventListener('error',e=>{if(e&&e.error)console.error('BRENDSHOP Admin:',e.error);});
 

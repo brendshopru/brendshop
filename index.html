@@ -577,6 +577,7 @@ function renderCart(){
   const lines=ids.map(id=>{const p=products.find(x=>x.id===Number(id)); return p?`${p.name} x${cart[id]} — ${fmt(p.price*cart[id])}`:''}).filter(Boolean);
   const discountLine=discount?`\nСкидка ${discountPercent}%: −${fmt(discount)}`:'';
   const messageText=`Здравствуйте! Хочу заказать:\n${lines.join('\n')}\n\nСумма: ${fmt(subtotal)}${discountLine}\nИтого: ${fmt(total)}`;
+  window.__order={text:messageText,total:total};
   document.getElementById('checkoutWa').href=`https://wa.me/79201085073?text=${encodeURIComponent(messageText)}`;
   document.getElementById('checkoutTg').href=`https://t.me/AndreiAndriichuk?text=${encodeURIComponent(messageText)}`;
   document.getElementById('checkoutVk').href=`https://vk.com/im?sel=420778533`;
@@ -1095,5 +1096,45 @@ if(window.matchMedia('(min-width:900px)').matches){
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=4',{scope:'./'}).catch(()=>{});});}
 </script>
 
+
+<script>
+/* ===== учёт заявок: нажали «Оформить», перешли на Авито, написали/позвонили ===== */
+(function(){
+ var src='direct',camp='',vid='';
+ try{
+  src=sessionStorage.getItem('bs_src')||'';camp=sessionStorage.getItem('bs_camp')||'';
+  if(!src){
+   var q=new URLSearchParams(location.search),ref='';
+   try{ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch(e){}
+   if(ref===location.hostname)ref='';
+   src=q.get('utm_source')||(q.get('yclid')?'yandex-direct':'')||ref||'direct';camp=q.get('utm_campaign')||'';
+   sessionStorage.setItem('bs_src',src);sessionStorage.setItem('bs_camp',camp);
+  }
+  vid=localStorage.getItem('bs_vid')||'';
+  if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('bs_vid',vid)}
+ }catch(e){}
+ function track(type,d){
+  try{
+   var url=(typeof siteSettings!=='undefined'&&siteSettings&&siteSettings.leadsUrl)||'';
+   if(!url)return;
+   var p=Object.assign({type:type,src:src,camp:camp,vid:vid,dev:innerWidth<700?'телефон':'компьютер'},d||{});
+   fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).catch(function(){});
+  }catch(e){}
+ }
+ var CH={checkoutWa:'WhatsApp',checkoutTg:'Telegram',checkoutVk:'VK'};
+ document.addEventListener('click',function(e){
+  try{
+   var el=e.target.closest&&e.target.closest('a,button');if(!el)return;
+   var id=el.id||'',href=el.getAttribute('href')||'';
+   if(CH[id]){var o=window.__order||{};track('order',{channel:CH[id],text:o.text||'',total:o.total||''});return}
+   if(id==='ovAvitoBtn'||/avito\.ru/.test(href)){
+    var nm='';try{if(id==='ovAvitoBtn'&&currentProduct)nm=currentProduct.name||''}catch(x){}
+    track('avito',{channel:'Авито',product:nm,text:href});return}
+   var ch=/^tel:/.test(href)?'Телефон':/wa\.me\/\d/.test(href)?'WhatsApp':/t\.me\/(?!share)/.test(href)?'Telegram':/vk\.com\/im/.test(href)?'VK':'';
+   if(ch)track('contact',{channel:ch});
+  }catch(x){}
+ },true);
+})();
+</script>
 </body>
 </html>

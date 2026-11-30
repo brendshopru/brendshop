@@ -120,18 +120,56 @@ h1{font-size:22px;font-weight:800}
   #saveBtn,#saveSetBtn{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 }
 
-.lead{background:var(--card);border-radius:14px;padding:11px 12px;margin-bottom:9px}
-.lead .lh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.lead .lt{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--accent);color:#0b0b0b}
-.lead .lt.avito{background:#35b6ff;color:#001018}.lead .lt.contact{background:#8a8a85;color:#0b0b0b}
-.lead .lb{margin-top:7px;font-size:13px;line-height:1.5;white-space:pre-line;word-break:break-word}
-.lead .lm{margin-top:6px;font-size:11px;color:var(--muted)}
-.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}.srcs span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12px}
-.lbar{display:flex;gap:8px;margin:10px 0}.lbar select{flex:1}
-details.setup{background:var(--card);border-radius:12px;padding:12px;margin-top:16px;font-size:13px;line-height:1.6}
-details.setup summary{cursor:pointer;font-weight:700}
-details.setup ol{margin:8px 0 0 18px}
-details.setup pre{background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:230px;font-size:11px;margin-top:8px;white-space:pre;line-height:1.45}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lhead .sub{margin-bottom:12px}.lact{display:flex;gap:8px;flex-shrink:0}
+#lSetup{display:none;background:var(--card);border-radius:14px;padding:14px;margin:4px 0 14px}#lSetup.show{display:block}
+#lSetup ol{margin:8px 0 0 18px;font-size:13px;line-height:1.6}
+#lSetup pre{background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:200px;font-size:11px;margin-top:8px;white-space:pre;line-height:1.45}
+.lchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin:2px 0 12px}
+.lchip{flex:0 0 auto;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.lchip.on{background:var(--fg);color:#0b0b0b;border-color:var(--fg)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{position:relative;background:var(--card);border-radius:14px;padding:14px 14px 12px 17px;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--accent))}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-weight:800}.kpi span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.lcard{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}
+.lcard h3{font-size:14px;margin-bottom:10px}
+.lcard .hint{margin-top:0}
+.bar{display:grid;grid-template-columns:104px 1fr 30px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.bar span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:10px;border-radius:6px;background:#1f1f1f;overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+.bar b{text-align:right}
+.days{display:flex;gap:5px;align-items:flex-end;height:96px}
+.dc{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;min-width:0}
+.dbar{width:100%;max-width:22px;flex:1;display:flex;flex-direction:column-reverse;justify-content:flex-start;background:#1a1a1a;border-radius:5px;overflow:hidden}
+.dbar s{display:block;background:var(--accent);text-decoration:none}.dbar u{display:block;background:#5a5a56;text-decoration:none}
+.dc em{font-style:normal;font-size:10px;color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.shareRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shareRow .btn{margin:0;padding:12px 6px;font-size:13px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:3px;margin:16px 0 4px}
+.seg button{flex:1;padding:9px 4px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600}
+.seg button.on{background:#2a2a2a;color:var(--fg)}
+.dh{font-size:12px;color:var(--muted);margin:16px 2px 8px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.ev{display:flex;gap:11px;background:var(--card);border-radius:14px;padding:12px;margin-bottom:8px}
+.ei{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:#1f1f1f}
+.ei.order{background:rgba(212,255,63,.16)}.ei.avito{background:rgba(53,182,255,.18)}
+.eb{flex:1;min-width:0}.et{display:flex;justify-content:space-between;gap:8px;font-size:14px}.et span{color:var(--muted);font-size:12px}
+.it{font-size:13px;line-height:1.45;margin-top:5px;word-break:break-word}.it.mu{color:var(--muted)}
+.tot{display:inline-block;margin-top:8px;padding:4px 11px;border-radius:20px;background:var(--accent);color:#0b0b0b;font-size:12px;font-weight:800}
+.ef{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.ef span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 9px}
+.empty{text-align:center;padding:34px 10px;color:var(--muted);font-size:14px;line-height:1.6}
+#lReport{display:none}
+@media print{
+  .wrap,#toast,#photoViewer{display:none!important}
+  html,body{background:#fff!important;color:#111!important}
+  #lReport{display:block!important;font:14px/1.5 Arial,sans-serif;color:#111;padding:8px}
+  #lReport h1{font-size:22px;margin-bottom:4px}#lReport h2{font-size:15px;margin:20px 0 6px}
+  #lReport .rp{color:#555;margin:2px 0}
+  #lReport .rk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  #lReport .rk div{border:1px solid #ccc;border-radius:8px;padding:10px}#lReport .rk b{display:block;font-size:24px}#lReport .rk span{font-size:11px;color:#555}
+  #lReport table{width:100%;border-collapse:collapse}#lReport td,#lReport th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;font-size:13px}
+  #lReport .rn{color:#777;font-size:11px;margin-top:18px}
+}
 </style>
 </head>
 <body>
@@ -245,27 +283,25 @@ details.setup pre{background:#0b0b0b;border:1px solid var(--line);border-radius:
     <div class="hint">Изменения появляются на сайте через 1–2 минуты после сохранения.</div>
   </div>
   <div id="leadBox">
-    <h1>Заявки с сайта</h1>
-    <div class="admin-note">Здесь видно, кто на сайте нажал «Оформить» (WhatsApp, Telegram, VK), перешёл на Авито или нажал на контакт, и с какого источника пришёл (Яндекс Директ, Авито, напрямую). Это нажатия на кнопки, а не подтверждённые покупки: сам заказ приходит вам в мессенджер.</div>
-    <label>Адрес скрипта Google (оканчивается на /exec)</label>
-    <input id="lUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
-    <label>Секретное слово (то же, что в скрипте)</label>
-    <input id="lKey" type="password" placeholder="например: моё-слово-123" autocomplete="off">
-    <button class="btn" onclick="leadsSave()">Сохранить и загрузить заявки</button>
-    <div id="lStat"></div>
-    <div class="lbar"><select id="lType" onchange="leadsRender()"><option value="all">Все события</option><option value="order">Нажали «Оформить»</option><option value="avito">Переходы на Авито</option><option value="contact">Контакты</option></select><button class="btn sec sm" onclick="leadsLoad()">Обновить</button></div>
-    <div id="lList"></div>
-    <details class="setup"><summary>Как подключить (один раз, 5 минут)</summary>
+    <div class="lhead"><div><h1>Заявки с сайта</h1><div class="sub" id="lUpd">Кто нажал «Оформить», перешёл на Авито или написал</div></div><div class="lact"><button class="btn sec sm" onclick="leadsLoad()">↻</button><button class="btn sec sm" onclick="leadsToggleSetup()">⚙</button></div></div>
+    <div id="lSetup">
+      <h3 style="font-size:15px">Подключение (один раз)</h3>
+      <div class="hint" style="margin-top:4px">Сайту нужно где-то сохранять нажатия. Для этого используется бесплатный скрипт Google: вы его настроите один раз и больше не откроете, а все заявки показываются здесь, в админке.</div>
       <ol>
-        <li>Откройте sheets.google.com и создайте пустую таблицу, назовите «Заявки BRENDSHOP».</li>
-        <li>В таблице: «Расширения» → «Apps Script». Удалите всё, что там есть, вставьте код ниже и замените секретное слово на своё.</li>
-        <li>Нажмите «Начать развёртывание» → «Новое развёртывание» → тип «Веб-приложение». Выполнять от имени: «Я». Доступ: «Все». Подтвердите доступ к аккаунту Google.</li>
-        <li>Скопируйте адрес, который оканчивается на /exec, и вставьте выше вместе с секретным словом. Нажмите «Сохранить».</li>
+        <li>На sheets.google.com создайте пустую таблицу.</li>
+        <li>«Расширения» → «Apps Script»: удалите всё, вставьте код ниже, замените секретное слово.</li>
+        <li>«Начать развёртывание» → «Новое развёртывание» → «Веб-приложение». Выполнять от имени: «Я». Доступ: «Все».</li>
+        <li>Скопируйте адрес на /exec и впишите ниже вместе с секретным словом.</li>
       </ol>
       <pre id="lCode"></pre>
       <button class="btn sec sm" style="margin-top:8px" onclick="copyLeadCode()">Скопировать код</button>
-      <div class="hint">Если позже измените код скрипта, нужно снова сделать «Новое развёртывание» и вставить новый адрес.</div>
-    </details>
+      <label>Адрес скрипта (оканчивается на /exec)</label>
+      <input id="lUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+      <label>Секретное слово</label>
+      <input id="lKey" type="password" placeholder="то же, что в коде" autocomplete="off">
+      <button class="btn" onclick="leadsSave()">Сохранить и подключить</button>
+    </div>
+    <div id="lDash"></div>
   </div>
 </div>
 </div>
@@ -277,6 +313,7 @@ details.setup pre{background:#0b0b0b;border:1px solid var(--line);border-radius:
   <div id="photoViewerCount"></div>
 </div>
 <div id="toast"></div>
+<div id="lReport"></div>
 
 <script>
 const API='https://api.github.com';
@@ -715,59 +752,145 @@ async function saveSettings(){
 
 
 /* ===== вкладка «Заявки» ===== */
-const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель']);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var v = sh_().getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-500).reverse().map(function (r) {\n    return {t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9]};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
-let leads=[];
-const LTYPE={order:'Заказ',avito:'Авито',contact:'Контакт'};
-function leadsFill(){$('lUrl').value=settings.leadsUrl||'';$('lKey').value=localStorage.getItem('bs_leads_key')||'';$('lCode').textContent=LEAD_CODE}
-function copyLeadCode(){
-  const done=()=>toast('Код скопирован');
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LEAD_CODE).then(done,()=>toast('Не удалось скопировать, выделите код вручную',1))}
-  else{const r=document.createRange();r.selectNodeContents($('lCode'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Код выделен, скопируйте его',0)}
+const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель']);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var v = sh_().getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-2000).reverse().map(function (r) {\n    return {t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9]};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+let leads=[],lPeriod='m',lFilter='all';
+const LP={t:'Сегодня',w:'7 дней',m:'30 дней',a:'Всё время'};
+const LF={all:'Все',order:'Заказы',avito:'Авито',contact:'Контакты'};
+const LICON={order:'🛒',avito:'🔗',contact:'📞'};
+const SRCN={'yandex-direct':'Яндекс Директ','direct':'Напрямую','avito':'Авито','avito.ru':'Авито','yandex.ru':'Яндекс','ya.ru':'Яндекс','vk.com':'VK','t.me':'Telegram','google.com':'Google','google.ru':'Google'};
+const srcName=s=>{s=String(s||'direct');const k=s.toLowerCase().replace(/^(m|www)\./,'');return SRCN[k]||s};
+const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const num=v=>{const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.').replace(/[^\d.\-]/g,''));return isNaN(n)?0:n};
+const startOf=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const fmtD=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const fmtDT=t=>{const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+function lFrom(){const s=startOf(new Date());if(lPeriod==='t')return s;if(lPeriod==='w'){s.setDate(s.getDate()-6);return s}if(lPeriod==='m'){s.setDate(s.getDate()-29);return s}return new Date(0)}
+function lData(){const f=lFrom();return leads.filter(x=>{const d=new Date(x.t);return !isNaN(d)&&d>=f})}
+function lPeriodText(){if(lPeriod==='a')return 'всё время';const f=lFrom(),n=new Date();return lPeriod==='t'?fmtD(n):fmtD(f)+' — '+fmtD(n)}
+function lStats(rows){
+  const c={order:0,avito:0,contact:0},src={},vis=new Set();let sum=0;
+  rows.forEach(x=>{if(c[x.type]!=null)c[x.type]++;if(x.type==='order')sum+=num(x.total);const k=srcName(x.src);src[k]=(src[k]||0)+1;if(x.vid)vis.add(x.vid)});
+  return {c,sum,vis:vis.size,srcList:Object.keys(src).map(k=>[k,src[k]]).sort((a,b)=>b[1]-a[1])};
 }
+function lConnected(){return !!(settings.leadsUrl&&localStorage.getItem('bs_leads_key'))}
+function leadsFill(){
+  $('lUrl').value=settings.leadsUrl||'';$('lKey').value=localStorage.getItem('bs_leads_key')||'';$('lCode').textContent=LEAD_CODE;
+  const c=lConnected();$('lSetup').classList.toggle('show',!c);$('lDash').style.display=c?'block':'none';
+}
+function leadsToggleSetup(){$('lSetup').classList.toggle('show')}
+function copyText(t,msg){
+  const ok=()=>toast(msg||'Скопировано');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>toast('Не удалось скопировать',1))}
+  else{const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){toast('Не удалось скопировать',1)}x.remove()}
+}
+function copyLeadCode(){copyText(LEAD_CODE,'Код скопирован')}
 async function leadsSave(){
   const url=$('lUrl').value.trim(),key=$('lKey').value.trim();
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)){toast('Вставьте адрес вида https://script.google.com/macros/s/…/exec',1);return}
   if(!key){toast('Введите секретное слово',1);return}
   localStorage.setItem('bs_leads_key',key);
   if(settings.leadsUrl!==url){
-    try{const s=Object.assign({},settings,{leadsUrl:url});sSha=await saveJSON('settings.json',s,sSha,'leads url');settings=s;toast('Адрес сохранён, сайт начнёт учитывать заявки через 1–2 минуты')}
+    try{const s=Object.assign({},settings,{leadsUrl:url});sSha=await saveJSON('settings.json',s,sSha,'leads url');settings=s;toast('Подключено. Сайт начнёт учитывать заявки через 1–2 минуты')}
     catch(e){toast('Не сохранилось в GitHub: '+e.message,1);return}
   }
-  leadsLoad();
+  $('lSetup').classList.remove('show');leadsFill();leadsLoad();
 }
 async function leadsLoad(){
-  const url=settings.leadsUrl||$('lUrl').value.trim(),key=localStorage.getItem('bs_leads_key')||$('lKey').value.trim();
-  if(!url||!key){$('lStat').innerHTML='';$('lList').innerHTML='<div class="hint">Сначала подключите таблицу (инструкция внизу).</div>';return}
-  $('lList').innerHTML='<div class="hint">Загружаю…</div>';
+  if(!lConnected()){leadsFill();return}
+  const url=settings.leadsUrl,key=localStorage.getItem('bs_leads_key');
+  $('lDash').style.display='block';
+  if(!leads.length)$('lDash').innerHTML='<div class="empty">Загружаю…</div>';
   try{
     const r=await fetch(url+'?key='+encodeURIComponent(key)+'&t='+Date.now());
     const j=await r.json();
-    if(j.error){$('lStat').innerHTML='';$('lList').innerHTML='<div class="admin-note">Неверное секретное слово. Оно должно совпадать со словом в скрипте.</div>';return}
-    leads=Array.isArray(j.rows)?j.rows:[];leadsRender();
-  }catch(e){$('lStat').innerHTML='';$('lList').innerHTML='<div class="admin-note">Не удалось загрузить. Проверьте адрес скрипта и что в развёртывании доступ «Все».</div>'}
+    if(j.error){$('lDash').innerHTML='<div class="empty">Неверное секретное слово. Оно должно совпадать со словом в скрипте.<br>Нажмите ⚙ и поправьте.</div>';return}
+    leads=Array.isArray(j.rows)?j.rows:[];
+    $('lUpd').textContent='Обновлено в '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+    leadsRender();
+  }catch(e){$('lDash').innerHTML='<div class="empty">Не удалось загрузить.<br>Проверьте адрес скрипта и что доступ в развёртывании «Все». Нажмите ⚙.</div>'}
+}
+function lSetPeriod(p){lPeriod=p;leadsRender()}
+function lSetFilter(f){lFilter=f;leadsRender()}
+function lEv(x){
+  const d=new Date(x.t),tm=isNaN(d)?'':d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  let body='';
+  if(x.type==='order'){
+    const lines=String(x.text||'').split('\n').map(s=>s.trim()).filter(s=>s&&!/^Здравствуйте/i.test(s)&&!/^(Сумма|Итого|Скидка)/i.test(s));
+    body=lines.map(s=>'<div class="it">'+esc(s)+'</div>').join('')+(num(x.total)?'<div class="tot">Итого '+money(num(x.total))+'</div>':'');
+  }else if(x.type==='avito'){body=x.product?'<div class="it">'+esc(x.product)+'</div>':'<div class="it mu">Страница магазина на Авито</div>'}
+  const title=x.type==='order'?'Заказ · '+esc(x.channel||''):x.type==='avito'?'Переход на Авито':'Контакт · '+esc(x.channel||'');
+  return '<div class="ev"><div class="ei '+esc(x.type)+'">'+(LICON[x.type]||'•')+'</div><div class="eb"><div class="et"><b>'+title+'</b><span>'+tm+'</span></div>'+body+'<div class="ef"><span>'+esc(srcName(x.src))+'</span>'+(x.camp?'<span>'+esc(x.camp)+'</span>':'')+(x.dev?'<span>'+esc(x.dev)+'</span>':'')+'</div></div></div>';
 }
 function leadsRender(){
-  const f=$('lType').value,cnt=t=>leads.filter(x=>x.type===t).length;
-  $('lStat').innerHTML='<div class="stats"><div class="stat"><b>'+cnt('order')+'</b><span>нажали «Оформить»</span></div><div class="stat"><b>'+cnt('avito')+'</b><span>перешли на Авито</span></div><div class="stat"><b>'+cnt('contact')+'</b><span>нажали контакты</span></div></div>';
-  const list=f==='all'?leads:leads.filter(x=>x.type===f);
-  const by={};list.forEach(x=>{const k=x.src||'direct';by[k]=(by[k]||0)+1});
-  const chips=Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>'<span>'+esc(k)+': <b>'+by[k]+'</b></span>').join('');
-  const rows=list.map(x=>{
-    const d=new Date(x.t),when=isNaN(d)?esc(x.t):d.toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-    let body='';
-    if(x.type==='order')body=esc(x.text||'')+(x.total?'\n<b>Итого: '+esc(x.total)+(/₽/.test(x.total)?'':' ₽')+'</b>':'');
-    else if(x.type==='avito')body=esc(x.product||'Страница Авито');
-    else body=esc(x.channel||'');
-    return '<div class="lead"><div class="lh"><span class="lt '+esc(x.type)+'">'+esc(LTYPE[x.type]||x.type)+(x.channel&&x.type!=='contact'?' · '+esc(x.channel):'')+'</span><span>'+when+'</span></div><div class="lb">'+body+'</div><div class="lm">Источник: '+esc(x.src||'direct')+(x.camp?' · '+esc(x.camp):'')+' · '+esc(x.dev||'')+'</div></div>';
-  }).join('');
-  $('lList').innerHTML=(chips?'<div class="hint">Откуда пришли:</div><div class="srcs">'+chips+'</div>':'')+(rows||'<div class="hint">Пока ничего нет. Заявки появятся после первых нажатий на сайте.</div>');
+  const rows=lData(),st=lStats(rows);
+  const chips='<div class="lchips">'+Object.keys(LP).map(k=>'<button class="lchip'+(lPeriod===k?' on':'')+'" onclick="lSetPeriod(\''+k+'\')">'+LP[k]+'</button>').join('')+'</div>';
+  const kpis='<div class="kpis"><div class="kpi" style="--c:var(--accent)"><b>'+st.c.order+'</b><span>нажали «Оформить»</span></div><div class="kpi" style="--c:#35b6ff"><b>'+st.c.avito+'</b><span>перешли на Авито</span></div><div class="kpi" style="--c:#a0a09a"><b>'+st.c.contact+'</b><span>нажали контакты</span></div><div class="kpi" style="--c:#ffb84d"><b>'+(st.sum?money(st.sum):'—')+'</b><span>сумма корзин в заказах</span></div></div>';
+  const mx=st.srcList.length?st.srcList[0][1]:1;
+  const srcs='<div class="lcard"><h3>Откуда приходят</h3>'+(st.srcList.slice(0,7).map(s=>'<div class="bar"><span>'+esc(s[0])+'</span><div class="tr"><i style="width:'+Math.max(4,Math.round(s[1]/mx*100))+'%"></i></div><b>'+s[1]+'</b></div>').join('')||'<div class="hint">Пока нет данных за этот период</div>')+'</div>';
+  let daysHtml='';
+  if(lPeriod!=='t'){
+    const N=lPeriod==='w'?7:14,days=[];
+    for(let i=N-1;i>=0;i--){const d=startOf(new Date());d.setDate(d.getDate()-i);days.push({d,o:0,e:0})}
+    leads.forEach(x=>{const d=startOf(new Date(x.t)),j=days.findIndex(y=>+y.d===+d);if(j>=0){if(x.type==='order')days[j].o++;else days[j].e++}});
+    const dm=Math.max(1,...days.map(y=>y.o+y.e));
+    daysHtml='<div class="lcard"><h3>По дням</h3><div class="days">'+days.map(y=>'<div class="dc"><div class="dbar"><s style="height:'+(y.o/dm*100)+'%"></s><u style="height:'+(y.e/dm*100)+'%"></u></div><em>'+y.d.getDate()+'</em></div>').join('')+'</div><div class="legend"><span><i style="background:var(--accent)"></i>заказы</span><span><i style="background:#5a5a56"></i>Авито и контакты</span></div></div>';
+  }
+  const share='<div class="lcard"><h3>Отчёт для клиента</h3><div class="shareRow"><button class="btn" onclick="leadsShare()">Отправить</button><button class="btn sec" onclick="leadsPdf()">PDF</button><button class="btn sec" onclick="leadsCsv()">Excel</button></div><div class="hint" style="margin-top:10px">Отчёт за период «'+LP[lPeriod]+'». Считаются нажатия на кнопки заказа на сайте, а не подтверждённые покупки.</div></div>';
+  const seg='<div class="seg">'+Object.keys(LF).map(k=>'<button class="'+(lFilter===k?'on':'')+'" onclick="lSetFilter(\''+k+'\')">'+LF[k]+'</button>').join('')+'</div>';
+  const list=lFilter==='all'?rows:rows.filter(x=>x.type===lFilter);
+  let feed='',last='';
+  const today=startOf(new Date()),yest=new Date(today);yest.setDate(yest.getDate()-1);
+  list.forEach(x=>{
+    const d=startOf(new Date(x.t)),key=+d;
+    if(key!==last){last=key;feed+='<div class="dh">'+(+d===+today?'Сегодня':+d===+yest?'Вчера':fmtD(d))+'</div>'}
+    feed+=lEv(x);
+  });
+  if(!feed)feed='<div class="empty">'+(leads.length?'За выбранный период ничего нет.':'Пока заявок нет.<br>Они появятся, когда посетители начнут нажимать на кнопки на сайте.')+'</div>';
+  $('lDash').innerHTML=chips+kpis+srcs+daysHtml+share+seg+feed;
+}
+function leadsReportText(){
+  const rows=lData(),st=lStats(rows),L=['BRENDSHOP — отчёт по заявкам','Период: '+lPeriodText(),'',
+    'Нажали «Оформить»: '+st.c.order,'Перешли на Авито: '+st.c.avito,'Нажали на контакты: '+st.c.contact];
+  if(st.sum)L.push('Сумма корзин в заказах: '+money(st.sum));
+  L.push('Уникальных посетителей: '+st.vis);
+  if(st.srcList.length){L.push('','Откуда пришли:');st.srcList.slice(0,8).forEach(s=>L.push('• '+s[0]+' — '+s[1]))}
+  const ord=rows.filter(x=>x.type==='order').slice(0,15);
+  if(ord.length){L.push('','Последние заказы:');ord.forEach(x=>L.push(fmtDT(x.t)+' · '+(x.channel||'')+(num(x.total)?' · '+money(num(x.total)):'')))}
+  L.push('','Данные — нажатия на кнопки заказа на сайте, а не подтверждённые покупки.');
+  return L.join('\n');
+}
+async function leadsShare(){
+  const text=leadsReportText();
+  if(navigator.share){try{await navigator.share({title:'BRENDSHOP — отчёт по заявкам',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  copyText(text,'Отчёт скопирован, вставьте его клиенту в чат');
+}
+function leadsPdf(){
+  const rows=lData(),st=lStats(rows);
+  const kp=[['Нажали «Оформить»',st.c.order],['Перешли на Авито',st.c.avito],['Нажали контакты',st.c.contact],['Уникальных посетителей',st.vis]];
+  const ord=rows.filter(x=>x.type==='order').slice(0,40);
+  $('lReport').innerHTML='<h1>BRENDSHOP — отчёт по заявкам</h1><div class="rp">Период: '+esc(lPeriodText())+'</div>'
+    +'<div class="rk">'+kp.map(k=>'<div><b>'+k[1]+'</b><span>'+k[0]+'</span></div>').join('')+'</div>'
+    +(st.sum?'<div class="rp">Сумма корзин в заказах: <b>'+money(st.sum)+'</b></div>':'')
+    +'<h2>Откуда пришли</h2><table>'+(st.srcList.map(s=>'<tr><td>'+esc(s[0])+'</td><td>'+s[1]+'</td></tr>').join('')||'<tr><td>Нет данных</td><td></td></tr>')+'</table>'
+    +'<h2>Заказы</h2><table><tr><th>Дата</th><th>Канал</th><th>Источник</th><th>Сумма</th></tr>'
+    +(ord.map(x=>'<tr><td>'+esc(fmtDT(x.t))+'</td><td>'+esc(x.channel||'')+'</td><td>'+esc(srcName(x.src))+'</td><td>'+(num(x.total)?money(num(x.total)):'')+'</td></tr>').join('')||'<tr><td colspan="4">Нет данных</td></tr>')+'</table>'
+    +'<p class="rn">Данные — нажатия на кнопки заказа на сайте, а не подтверждённые покупки.</p>';
+  setTimeout(()=>window.print(),80);
+}
+function leadsCsv(){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""').replace(/\n/g,' | ')+'"';
+  const T={order:'Заказ',avito:'Авито',contact:'Контакт'};
+  const out=[['Дата и время','Тип','Канал','Источник','Кампания','Сумма','Товар','Состав заказа','Устройство'].map(q).join(';')];
+  lData().forEach(x=>out.push([fmtDT(x.t),T[x.type]||x.type,x.channel,srcName(x.src),x.camp,num(x.total)||'',x.product,x.text,x.dev].map(q).join(';')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  a.download='brendshop-zayavki.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }
 
 Object.assign(window,{
   login,logout,tab,renderList,resetFilters,openForm,closeForm,onBadgeSel,setDescTemplate,
   saveProduct,duplicateProduct,toggleSold,moveProduct,delProduct,rmPhoto,mvPhoto,
   openPhotoViewer,openListPhotoViewer,photoViewerNav,closePhotoViewer,saveSettings,
-  leadsSave,leadsLoad,leadsRender,copyLeadCode
+  leadsSave,leadsLoad,leadsRender,copyLeadCode,leadsToggleSetup,lSetPeriod,lSetFilter,leadsShare,leadsPdf,leadsCsv
 });
 window.addEventListener('error',e=>{if(e&&e.error)console.error('BRENDSHOP Admin:',e.error);});
 

@@ -752,7 +752,7 @@ async function saveSettings(){
 
 
 /* ===== вкладка «Заявки» ===== */
-const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель']);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var v = sh_().getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-2000).reverse().map(function (r) {\n    return {t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9]};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель','Имя клиента','Телефон клиента']);\n  }\n  // Добавляем заголовки справа; старые столбцы и строки не меняются.\n  if (sh.getLastColumn() < 12) {\n    sh.getRange(1, 11, 1, 2).setValues([['Имя клиента','Телефон клиента']]);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20), c_(d.customerName, 80), c_(d.customerPhone, 40)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var v = sh_().getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-2000).reverse().map(function (r) {\n    return {t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9], customerName: r[10] || '', customerPhone: r[11] || ''};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
 let leads=[],lPeriod='m',lFilter='all';
 const LP={t:'Сегодня',w:'7 дней',m:'30 дней',a:'Всё время'};
 const LF={all:'Все',order:'Заказы',avito:'Авито',contact:'Контакты'};
@@ -815,8 +815,8 @@ function lEv(x){
   const d=new Date(x.t),tm=isNaN(d)?'':d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   let body='';
   if(x.type==='order'){
-    const lines=String(x.text||'').split('\n').map(s=>s.trim()).filter(s=>s&&!/^Здравствуйте/i.test(s)&&!/^(Сумма|Итого|Скидка)/i.test(s));
-    body=lines.map(s=>'<div class="it">'+esc(s)+'</div>').join('')+(num(x.total)?'<div class="tot">Итого '+money(num(x.total))+'</div>':'');
+    const lines=String(x.text||'').split('\n').map(s=>s.trim()).filter(s=>s&&!/^Здравствуйте/i.test(s)&&!/^(Сумма|Итого|Скидка|Имя|Телефон):/i.test(s));
+    body=(x.customerName?'<div class="it"><b>Имя:</b> '+esc(x.customerName)+'</div>':'')+(x.customerPhone?'<div class="it"><b>Телефон:</b> '+esc(x.customerPhone)+'</div>':'')+lines.map(s=>'<div class="it">'+esc(s)+'</div>').join('')+(num(x.total)?'<div class="tot">Итого '+money(num(x.total))+'</div>':'');
   }else if(x.type==='avito'){body=x.product?'<div class="it">'+esc(x.product)+'</div>':'<div class="it mu">Страница магазина на Авито</div>'}
   const title=x.type==='order'?'Заказ · '+esc(x.channel||''):x.type==='avito'?'Переход на Авито':'Контакт · '+esc(x.channel||'');
   return '<div class="ev"><div class="ei '+esc(x.type)+'">'+(LICON[x.type]||'•')+'</div><div class="eb"><div class="et"><b>'+title+'</b><span>'+tm+'</span></div>'+body+'<div class="ef"><span>'+esc(srcName(x.src))+'</span>'+(x.camp?'<span>'+esc(x.camp)+'</span>':'')+(x.dev?'<span>'+esc(x.dev)+'</span>':'')+'</div></div></div>';
@@ -872,16 +872,16 @@ function leadsPdf(){
     +'<div class="rk">'+kp.map(k=>'<div><b>'+k[1]+'</b><span>'+k[0]+'</span></div>').join('')+'</div>'
     +(st.sum?'<div class="rp">Сумма корзин в заказах: <b>'+money(st.sum)+'</b></div>':'')
     +'<h2>Откуда пришли</h2><table>'+(st.srcList.map(s=>'<tr><td>'+esc(s[0])+'</td><td>'+s[1]+'</td></tr>').join('')||'<tr><td>Нет данных</td><td></td></tr>')+'</table>'
-    +'<h2>Заказы</h2><table><tr><th>Дата</th><th>Канал</th><th>Источник</th><th>Сумма</th></tr>'
-    +(ord.map(x=>'<tr><td>'+esc(fmtDT(x.t))+'</td><td>'+esc(x.channel||'')+'</td><td>'+esc(srcName(x.src))+'</td><td>'+(num(x.total)?money(num(x.total)):'')+'</td></tr>').join('')||'<tr><td colspan="4">Нет данных</td></tr>')+'</table>'
+    +'<h2>Заказы</h2><table><tr><th>Дата</th><th>Канал</th><th>Имя</th><th>Телефон</th><th>Источник</th><th>Сумма</th></tr>'
+    +(ord.map(x=>'<tr><td>'+esc(fmtDT(x.t))+'</td><td>'+esc(x.channel||'')+'</td><td>'+esc(x.customerName||'')+'</td><td>'+esc(x.customerPhone||'')+'</td><td>'+esc(srcName(x.src))+'</td><td>'+(num(x.total)?money(num(x.total)):'')+'</td></tr>').join('')||'<tr><td colspan="6">Нет данных</td></tr>')+'</table>'
     +'<p class="rn">Данные — нажатия на кнопки заказа на сайте, а не подтверждённые покупки.</p>';
   setTimeout(()=>window.print(),80);
 }
 function leadsCsv(){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""').replace(/\n/g,' | ')+'"';
   const T={order:'Заказ',avito:'Авито',contact:'Контакт'};
-  const out=[['Дата и время','Тип','Канал','Источник','Кампания','Сумма','Товар','Состав заказа','Устройство'].map(q).join(';')];
-  lData().forEach(x=>out.push([fmtDT(x.t),T[x.type]||x.type,x.channel,srcName(x.src),x.camp,num(x.total)||'',x.product,x.text,x.dev].map(q).join(';')));
+  const out=[['Дата и время','Тип','Канал','Имя клиента','Телефон клиента','Источник','Кампания','Сумма','Товар','Состав заказа','Устройство'].map(q).join(';')];
+  lData().forEach(x=>out.push([fmtDT(x.t),T[x.type]||x.type,x.channel,x.customerName,x.customerPhone,srcName(x.src),x.camp,num(x.total)||'',x.product,x.text,x.dev].map(q).join(';')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/csv;charset=utf-8'}));
   a.download='brendshop-zayavki.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
 }

@@ -254,6 +254,7 @@ footer .addr{color:var(--muted);font-size:13px;margin-bottom:20px}
 .cart-discount{display:flex;justify-content:space-between;gap:12px;color:var(--accent);font-size:13px;font-weight:700;padding:4px 0 0}
 .checkout-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .checkout-row a{display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;background:var(--card);border:1px solid #2a2a2a44;font-size:12px;font-weight:600}
+.checkout-customer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}.checkout-customer label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}.checkout-customer input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px}.checkout-customer input:focus{outline:1px solid var(--accent)}@media(max-width:420px){.checkout-customer{grid-template-columns:1fr}}
 
 @media(max-height:700px){
   .topbar{padding-top:3vh}
@@ -484,6 +485,10 @@ footer .addr{color:var(--muted);font-size:13px;margin-bottom:20px}
     <div class="cart-head"><h2 style="font-size:18px;font-weight:800;margin:0">Корзина</h2><button class="cart-close" id="cartCloseX" type="button" aria-label="Закрыть">×</button></div>
     <div id="cartProgress" class="cart-progress" style="display:none"><div class="cart-progress-text" id="cartProgressText"></div><div class="cart-progress-bar"><i id="cartProgressBar"></i></div></div><div id="cartItems"></div>
     <div class="cart-discount" id="cartDiscount" style="display:none"><span id="cartDiscountLabel">Скидка</span><span id="cartDiscountValue">−0 ₽</span></div><div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+    <div class="checkout-customer">
+      <div><label for="checkoutCustomerName">Ваше имя</label><input id="checkoutCustomerName" type="text" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться"></div>
+      <div><label for="checkoutCustomerPhone">Телефон *</label><input id="checkoutCustomerPhone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+    </div>
     <div style="font-size:12px;color:var(--muted)">Оформить заказ:</div>
     <div class="checkout-row">
       <a id="checkoutWa" target="_blank">WhatsApp</a>
@@ -1126,7 +1131,17 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
   try{
    var el=e.target.closest&&e.target.closest('a,button');if(!el)return;
    var id=el.id||'',href=el.getAttribute('href')||'';
-   if(CH[id]){var o=window.__order||{};track('order',{channel:CH[id],text:o.text||'',total:o.total||''});return}
+   if(CH[id]){
+    var o=window.__order||{};
+    var name=(document.getElementById('checkoutCustomerName')||{}).value||'';
+    var phone=(document.getElementById('checkoutCustomerPhone')||{}).value||'';
+    var digits=phone.replace(/\D/g,'');
+    if(digits.length<8){e.preventDefault();e.stopImmediatePropagation();var pi=document.getElementById('checkoutCustomerPhone');if(pi){pi.focus();pi.setCustomValidity('Укажите номер телефона');pi.reportValidity();setTimeout(function(){pi.setCustomValidity('')},1800)}return}
+    var fullText=(o.text||'')+'\n\nИмя: '+name.trim()+'\nТелефон: '+phone.trim();
+    if(id==='checkoutWa')el.href='https://wa.me/79201085073?text='+encodeURIComponent(fullText);
+    if(id==='checkoutTg')el.href='https://t.me/AndreiAndriichuk?text='+encodeURIComponent(fullText);
+    track('order',{channel:CH[id],text:fullText,total:o.total||'',customerName:name.trim(),customerPhone:phone.trim()});return
+   }
    if(id==='ovAvitoBtn'||/avito\.ru/.test(href)){
     var nm='';try{if(id==='ovAvitoBtn'&&currentProduct)nm=currentProduct.name||''}catch(x){}
     track('avito',{channel:'Авито',product:nm,text:href});return}

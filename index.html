@@ -1146,7 +1146,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
     var nm='';try{if(id==='ovAvitoBtn'&&currentProduct)nm=currentProduct.name||''}catch(x){}
     track('avito',{channel:'Авито',product:nm,text:href});return}
    var ch=/^tel:/.test(href)?'Телефон':/wa\.me\/\d/.test(href)?'WhatsApp':/t\.me\/(?!share)/.test(href)?'Telegram':/vk\.com\/im/.test(href)?'VK':'';
-   if(ch)track('contact',{channel:ch,contactTarget:href});
+   if(ch)track('contact',{channel:ch});
   }catch(x){}
  },true);
 })();

@@ -170,6 +170,7 @@ h1{font-size:22px;font-weight:800}
   #lReport table{width:100%;border-collapse:collapse}#lReport td,#lReport th{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;font-size:13px}
   #lReport .rn{color:#777;font-size:11px;margin-top:18px}
 }
+.leadDelete{margin-left:8px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:inherit;padding:4px 7px;cursor:pointer;font-size:13px;line-height:1}.leadDelete:hover{background:rgba(255,80,80,.22)}
 </style>
 </head>
 <body>
@@ -752,7 +753,7 @@ async function saveSettings(){
 
 
 /* ===== вкладка «Заявки» ===== */
-const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель','Имя клиента','Телефон клиента']);\n  }\n  // Добавляем заголовки справа; старые столбцы и строки не меняются.\n  if (sh.getLastColumn() < 12) {\n    sh.getRange(1, 11, 1, 2).setValues([['Имя клиента','Телефон клиента']]);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20), c_(d.customerName, 80), c_(d.customerPhone, 40)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var v = sh_().getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-2000).reverse().map(function (r) {\n    return {t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9], customerName: r[10] || '', customerPhone: r[11] || ''};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+const LEAD_CODE="// Таблица заявок BRENDSHOP\nvar SECRET = 'ПРИДУМАЙТЕ_СЛОВО'; // замените и впишите то же слово в админке\n\nfunction sh_() {\n  var ss = SpreadsheetApp.getActiveSpreadsheet();\n  var sh = ss.getSheetByName('Заявки');\n  if (!sh) {\n    sh = ss.insertSheet('Заявки');\n    sh.appendRow(['Время','Тип','Канал','Источник','Кампания','Сумма','Товар','Текст','Устройство','Посетитель','Имя клиента','Телефон клиента']);\n  }\n  // Добавляем заголовки справа; старые столбцы и строки не меняются.\n  if (sh.getLastColumn() < 12) {\n    sh.getRange(1, 11, 1, 2).setValues([['Имя клиента','Телефон клиента']]);\n  }\n  return sh;\n}\nfunction c_(v, n) {\n  var s = String(v == null ? '' : v).slice(0, n);\n  return /^[=+\\-@]/.test(s) ? \"'\" + s : s;\n}\nfunction doPost(e) {\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var t = String(d.type || '');\n    if (['order', 'avito', 'contact'].indexOf(t) < 0) return ContentService.createTextOutput('skip');\n    sh_().appendRow([new Date(), t, c_(d.channel, 30), c_(d.src, 60), c_(d.camp, 80), c_(d.total, 20), c_(d.product, 120), c_(d.text, 1500), c_(d.dev, 20), c_(d.vid, 20), c_(d.customerName, 80), c_(d.customerPhone, 40)]);\n  } catch (err) {}\n  return ContentService.createTextOutput('ok');\n}\nfunction doGet(e) {\n  if (!e.parameter || e.parameter.key !== SECRET) return out_({error: 'forbidden'});\n  var sh = sh_();\n  if (e.parameter.action === 'delete') {\n    var row = Number(e.parameter.row);\n    if (!Number.isInteger(row) || row < 2 || row > sh.getLastRow()) return out_({error: 'invalid_row'});\n    sh.deleteRow(row);\n    return out_({ok: true});\n  }\n  var v = sh.getDataRange().getValues();\n  v.shift();\n  var rows = v.slice(-2000).reverse().map(function (r, i) {\n    return {row: v.length + 1 - i, t: r[0], type: r[1], channel: r[2], src: r[3], camp: r[4], total: r[5], product: r[6], text: r[7], dev: r[8], vid: r[9], customerName: r[10] || '', customerPhone: r[11] || ''};\n  });\n  return out_({rows: rows});\n}\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}\n";
 let leads=[],lPeriod='m',lFilter='all';
 const LP={t:'Сегодня',w:'7 дней',m:'30 дней',a:'Всё время'};
 const LF={all:'Все',order:'Заказы',avito:'Авито',contact:'Контакты'};
@@ -809,6 +810,18 @@ async function leadsLoad(){
     leadsRender();
   }catch(e){$('lDash').innerHTML='<div class="empty">Не удалось загрузить.<br>Проверьте адрес скрипта и что доступ в развёртывании «Все». Нажмите ⚙.</div>'}
 }
+async function leadsDelete(row){
+  if(!Number.isInteger(row)||row<2){toast('Не удалось определить заявку',1);return}
+  if(!confirm('Удалить только эту заявку? Отменить удаление будет нельзя.'))return;
+  const url=settings.leadsUrl,key=localStorage.getItem('bs_leads_key');
+  try{
+    const r=await fetch(url+'?key='+encodeURIComponent(key)+'&action=delete&row='+row+'&t='+Date.now());
+    const j=await r.json();
+    if(!r.ok||!j.ok){toast(j.error||'Не удалось удалить заявку',1);return}
+    await leadsLoad();
+    toast('Заявка удалена');
+  }catch(e){toast('Ошибка удаления. Обновите список и попробуйте снова.',1)}
+}
 function lSetPeriod(p){lPeriod=p;leadsRender()}
 function lSetFilter(f){lFilter=f;leadsRender()}
 function lEv(x){
@@ -819,7 +832,7 @@ function lEv(x){
     body=(x.customerName?'<div class="it"><b>Имя:</b> '+esc(x.customerName)+'</div>':'')+(x.customerPhone?'<div class="it"><b>Телефон:</b> '+esc(x.customerPhone)+'</div>':'')+lines.map(s=>'<div class="it">'+esc(s)+'</div>').join('')+(num(x.total)?'<div class="tot">Итого '+money(num(x.total))+'</div>':'');
   }else if(x.type==='avito'){body=x.product?'<div class="it">'+esc(x.product)+'</div>':'<div class="it mu">Страница магазина на Авито</div>'}
   const title=x.type==='order'?'Заказ · '+esc(x.channel||''):x.type==='avito'?'Переход на Авито':'Контакт · '+esc(x.channel||'');
-  return '<div class="ev"><div class="ei '+esc(x.type)+'">'+(LICON[x.type]||'•')+'</div><div class="eb"><div class="et"><b>'+title+'</b><span>'+tm+'</span></div>'+body+'<div class="ef"><span>'+esc(srcName(x.src))+'</span>'+(x.camp?'<span>'+esc(x.camp)+'</span>':'')+(x.dev?'<span>'+esc(x.dev)+'</span>':'')+'</div></div></div>';
+  return '<div class="ev"><div class="ei '+esc(x.type)+'">'+(LICON[x.type]||'•')+'</div><div class="eb"><div class="et"><b>'+title+'</b><span>'+tm+' <button class="leadDelete" type="button" title="Удалить эту заявку" onclick="event.stopPropagation();leadsDelete('+Number(x.row)+')">🗑</button></span></div>'+body+'<div class="ef"><span>'+esc(srcName(x.src))+'</span>'+(x.camp?'<span>'+esc(x.camp)+'</span>':'')+(x.dev?'<span>'+esc(x.dev)+'</span>':'')+'</div></div></div>';
 }
 function leadsRender(){
   const rows=lData(),st=lStats(rows);

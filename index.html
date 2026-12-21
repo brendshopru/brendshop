@@ -539,6 +539,7 @@ function addToCart(id){
   cart[id]=(cart[id]||0)+1;
   localStorage.setItem('bs_cart',JSON.stringify(cart));
   updateCartBadge(); refreshGrid();
+  try{if(typeof window.bsReachGoal==='function')window.bsReachGoal('added_basket')}catch(e){}
   if(navigator.vibrate) navigator.vibrate(6);
   playTick();
 }
@@ -1118,6 +1119,9 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
   vid=localStorage.getItem('bs_vid')||'';
   if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('bs_vid',vid)}
  }catch(e){}
+ window.bsReachGoal=function(goal){
+  try{if(typeof window.ym==='function')window.ym(114134165,'reachGoal',goal)}catch(e){}
+ };
  function track(type,d){
   try{
    var url=(typeof siteSettings!=='undefined'&&siteSettings&&siteSettings.leadsUrl)||'';
@@ -1140,13 +1144,20 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
     var fullText=(o.text||'')+'\n\nИмя: '+name.trim()+'\nТелефон: '+phone.trim();
     if(id==='checkoutWa')el.href='https://wa.me/79201085073?text='+encodeURIComponent(fullText);
     if(id==='checkoutTg')el.href='https://t.me/AndreiAndriichuk?text='+encodeURIComponent(fullText);
-    track('order',{channel:CH[id],text:fullText,total:o.total||'',customerName:name.trim(),customerPhone:phone.trim()});return
+    track('order',{channel:CH[id],text:fullText,total:o.total||'',customerName:name.trim(),customerPhone:phone.trim()});
+    if(id==='checkoutWa')window.bsReachGoal('order_whatsapp');
+    if(id==='checkoutTg')window.bsReachGoal('order_telegram');
+    return
    }
    if(id==='ovAvitoBtn'||/avito\.ru/.test(href)){
     var nm='';try{if(id==='ovAvitoBtn'&&currentProduct)nm=currentProduct.name||''}catch(x){}
-    track('avito',{channel:'Авито',product:nm,text:href});return}
+    track('avito',{channel:'Авито',product:nm,text:href});window.bsReachGoal('click_avito');return}
    var ch=/^tel:/.test(href)?'Телефон':/wa\.me\/\d/.test(href)?'WhatsApp':/t\.me\/(?!share)/.test(href)?'Telegram':/vk\.com\/im/.test(href)?'VK':'';
-   if(ch)track('contact',{channel:ch});
+   if(ch){
+    track('contact',{channel:ch,contactTarget:href});
+    var goals={Телефон:'click_phone',WhatsApp:'click_whatsapp',Telegram:'click_telegram',VK:'click_vk'};
+    if(goals[ch])window.bsReachGoal(goals[ch]);
+   }
   }catch(x){}
  },true);
 })();

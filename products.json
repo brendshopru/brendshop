@@ -988,6 +988,8 @@
     "name": "Пуховик Tommy Hilfiger оригинал серый",
     "brand": "Tommy Hilfiger",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 13050,
     "oldPrice": 14500,
     "sizes": [],
@@ -1006,7 +1008,7 @@
       "images/1790606119326_ublds.jpg",
       "images/1790606121984_7pugm.jpg"
     ],
-    "editedAt": "2026-10-07T06:27:36.008Z"
+    "editedAt": "2026-12-14T23:29:46.128Z"
   },
   {
     "id": 1790606039344,

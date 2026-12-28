@@ -1067,6 +1067,8 @@
     "name": "Жилет Tommy Hilfiger оригинал",
     "brand": "Tommy Hilfiger",
     "type": "Жилет",
+    "category": "clothing",
+    "gender": "men",
     "price": 9750,
     "oldPrice": 13000,
     "sizes": [
@@ -1087,7 +1089,7 @@
       "images/1790605822214_5v9cz.jpg",
       "images/1790605824965_pio11.jpg"
     ],
-    "editedAt": "2026-10-07T06:27:53.793Z"
+    "editedAt": "2026-12-14T23:27:33.451Z"
   },
   {
     "id": 1790605712621,

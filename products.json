@@ -589,6 +589,8 @@
     "name": "Пуховик Tommy Jeans чёрный",
     "brand": "Tommy Hilfiger",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 12500,
     "oldPrice": null,
     "sizes": [
@@ -609,7 +611,7 @@
       "images/1790616079208_6tfh3.jpg",
       "images/1790616081750_2260i.jpg"
     ],
-    "editedAt": "2026-10-07T07:27:42.584Z"
+    "editedAt": "2026-12-14T23:52:31.596Z"
   },
   {
     "id": 1790616856752,

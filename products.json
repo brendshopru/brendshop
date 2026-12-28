@@ -747,6 +747,8 @@
     "name": "Куртка утеплённая Tommy Hilfiger оригинал",
     "brand": "Tommy Hilfiger",
     "type": "Куртка",
+    "category": "clothing",
+    "gender": "men",
     "price": 9810,
     "oldPrice": 10900,
     "sizes": [
@@ -767,7 +769,7 @@
       "images/1790614240171_f4r7e.jpg",
       "images/1790614242846_zoqoh.jpg"
     ],
-    "editedAt": "2026-10-07T05:47:44.462Z"
+    "editedAt": "2026-12-14T23:43:16.374Z"
   },
   {
     "id": 1790613943359,

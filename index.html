@@ -324,7 +324,11 @@ footer .addr{color:var(--muted);font-size:13px;margin-bottom:20px}
 <noscript><div><img src="https://mc.yandex.ru/watch/114134165" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
-</head>
+<style>
+.shop-segments{padding:0 5vw 10px}.shop-segments .chips{padding:0;gap:8px}.shop-segments .chip{font-weight:750;padding:10px 18px}
+.update-nudge{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:120;background:var(--card);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px #0008;display:none;align-items:center;gap:12px;max-width:calc(100vw - 24px);width:max-content}
+.update-nudge.show{display:flex}.update-nudge span{font-size:13px;font-weight:650}.update-nudge button{background:var(--accent);color:#0b0b0b;border-radius:9px;padding:9px 12px;font-weight:800;white-space:nowrap}
+</style></head>
 <body>
 
 <div id="progress"></div>
@@ -357,8 +361,22 @@ footer .addr{color:var(--muted);font-size:13px;margin-bottom:20px}
   <div class="search"><input id="search" placeholder="Поиск по названию..."></div>
   <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">☰ Фильтр <span id="filterCount"></span></button>
 </div>
+<div class="shop-segments" aria-label="Раздел каталога">
+  <div class="chips" id="genderChips">
+    <button class="chip active" type="button" data-gender="all">Все товары</button>
+    <button class="chip" type="button" data-gender="men">Мужское</button>
+    <button class="chip" type="button" data-gender="women">Женское</button>
+  </div>
+</div>
 <div class="filter-panel" id="filterPanel">
-  <div class="filter-panel-head"><div><b>Фильтры</b><span>Бренд, цена и тип товара</span></div><button id="filterReset" type="button">Сбросить</button></div>
+  <div class="filter-panel-head"><div><b>Фильтры</b><span>Категория, бренд, цена и тип товара</span></div><button id="filterReset" type="button">Сбросить</button></div>
+  <div class="filter-group"><div class="filter-label">Категория</div><div class="chips" id="categoryChips">
+    <div class="chip active" data-category="all">Все категории</div>
+    <div class="chip" data-category="clothing">Одежда и обувь</div>
+    <div class="chip" data-category="watches">Часы</div>
+    <div class="chip" data-category="glasses">Очки</div>
+    <div class="chip" data-category="accessories">Аксессуары</div>
+  </div></div>
   <div class="filter-group"><div class="filter-label">Бренд</div><div class="chips chips-row" id="chips">
     <div class="chip active" data-brand="all">Все</div>
     <div class="chip" data-brand="Tommy Hilfiger">Tommy Hilfiger</div>
@@ -524,6 +542,7 @@ function normalize(p){
   return {id:p.id,brand:p.brand||'',type:p.type||'',name:p.name||'',price:Number(p.price)||0,
     oldPrice:p.oldPrice?Number(p.oldPrice):null,badge:p.badge||null,sizes:Array.isArray(p.sizes)?p.sizes:[],featured:!!p.featured,priority:!!p.priority,avitoUrl:p.avitoUrl||'',
     condition:p.condition||'',season:p.season||'',material:p.material||'',color:p.color||'',
+    category:p.category||'clothing',gender:p.gender||'unisex',
     stock:(p.stock===undefined||p.stock===null||p.stock==='')?99:Number(p.stock),
     desc:(p.desc||p.description||p.descriptionText||p.text||''),imgs:(p.imgs&&p.imgs.length)?p.imgs:[PH]};
 }
@@ -885,7 +904,7 @@ document.getElementById('recentClose').onclick=()=>{
 function key(s){return String(s||'').trim().toLowerCase()}
 let quickMode='all';
 function parseSearch(raw){let q=raw.toLowerCase().trim(),max=null;const m=q.match(/(?:до|<=?)\s*(\d[\d\s]*)/);if(m){max=Number(m[1].replace(/\s/g,''));q=q.replace(m[0],'').trim()}return {q,max}}
-function currentFilter(){const parsed=parseSearch(document.getElementById('search').value),brand=document.querySelector('#chips .chip.active').dataset.brand,maxPrice=Number(document.querySelector('#priceChips .chip.active').dataset.max),type=document.querySelector('#typeChips .chip.active').dataset.type;return products.filter(p=>{const hay=(p.name+' '+p.brand+' '+p.type+' '+(p.sizes||[]).join(' ')).toLowerCase(),sale=!!(p.oldPrice&&p.oldPrice>p.price),hit=['хит продаж','хит','топ'].includes(key(p.badge)),fresh=key(p.badge)==='новинка';return (brand==='all'||key(p.brand)===key(brand))&&(type==='all'||key(p.type)===key(type))&&p.price<=Math.min(maxPrice,parsed.max||Infinity)&&hay.includes(parsed.q)&&(quickMode==='all'||(quickMode==='sale'&&sale)||(quickMode==='hit'&&hit)||(quickMode==='new'&&fresh))}).sort((a,b)=>Number(!!b.priority)-Number(!!a.priority))}
+function currentFilter(){const parsed=parseSearch(document.getElementById('search').value),brand=document.querySelector('#chips .chip.active').dataset.brand,maxPrice=Number(document.querySelector('#priceChips .chip.active').dataset.max),type=document.querySelector('#typeChips .chip.active').dataset.type,category=document.querySelector('#categoryChips .chip.active').dataset.category,gender=document.querySelector('#genderChips .chip.active').dataset.gender;return products.filter(p=>{const hay=(p.name+' '+p.brand+' '+p.type+' '+(p.sizes||[]).join(' ')).toLowerCase(),sale=!!(p.oldPrice&&p.oldPrice>p.price),hit=['хит продаж','хит','топ'].includes(key(p.badge)),fresh=key(p.badge)==='новинка';return (gender==='all'||p.gender===gender)&&(category==='all'||p.category===category)&&(brand==='all'||key(p.brand)===key(brand))&&(type==='all'||key(p.type)===key(type))&&p.price<=Math.min(maxPrice,parsed.max||Infinity)&&hay.includes(parsed.q)&&(quickMode==='all'||(quickMode==='sale'&&sale)||(quickMode==='hit'&&hit)||(quickMode==='new'&&fresh))}).sort((a,b)=>Number(!!b.priority)-Number(!!a.priority))}
 function updateMore(){
   const w=document.getElementById('moreWrap');
   const left=lastList.length-shown;
@@ -906,11 +925,12 @@ function refreshGrid(){
 document.querySelectorAll('[data-quick]').forEach(el=>el.addEventListener('click',()=>{if(el.dataset.fav){openFav();return}quickMode=el.dataset.quick;document.querySelectorAll('.hero-action').forEach(x=>x.classList.toggle('active',x.dataset.quick===quickMode));filterAndRender();document.getElementById('search').scrollIntoView({behavior:'smooth',block:'center'})}));
 document.getElementById('search').oninput=filterAndRender;
 const filterToggle=document.getElementById('filterToggle'),filterPanel=document.getElementById('filterPanel');
-function updateFilterCount(){const b=document.querySelector('#chips .chip.active')?.dataset.brand||'all',p=document.querySelector('#priceChips .chip.active')?.dataset.max||'999999',t=document.querySelector('#typeChips .chip.active')?.dataset.type||'all';const n=(b!=='all'?1:0)+(p!=='999999'?1:0)+(t!=='all'?1:0);document.getElementById('filterCount').textContent=n?`(${n})`:'';filterToggle.classList.toggle('open',filterPanel.classList.contains('open'));filterToggle.setAttribute('aria-expanded',filterPanel.classList.contains('open')?'true':'false')}
+function updateFilterCount(){const b=document.querySelector('#chips .chip.active')?.dataset.brand||'all',p=document.querySelector('#priceChips .chip.active')?.dataset.max||'999999',t=document.querySelector('#typeChips .chip.active')?.dataset.type||'all';const c=document.querySelector('#categoryChips .chip.active')?.dataset.category||'all',g=document.querySelector('#genderChips .chip.active')?.dataset.gender||'all';const n=(b!=='all'?1:0)+(p!=='999999'?1:0)+(t!=='all'?1:0)+(c!=='all'?1:0)+(g!=='all'?1:0);document.getElementById('filterCount').textContent=n?`(${n})`:'';filterToggle.classList.toggle('open',filterPanel.classList.contains('open'));filterToggle.setAttribute('aria-expanded',filterPanel.classList.contains('open')?'true':'false')}
 filterToggle.onclick=()=>{filterPanel.classList.toggle('open');updateFilterCount()};
-document.getElementById('filterReset').onclick=()=>{document.querySelector('#chips .chip[data-brand="all"]').click();document.querySelector('#priceChips .chip[data-max="999999"]').click();document.querySelector('#typeChips .chip[data-type="all"]').click();updateFilterCount()};
+document.getElementById('filterReset').onclick=()=>{document.querySelector('#chips .chip[data-brand="all"]').click();document.querySelector('#priceChips .chip[data-max="999999"]').click();document.querySelector('#typeChips .chip[data-type="all"]').click();document.querySelector('#categoryChips .chip[data-category="all"]').click();document.querySelector('#genderChips .chip[data-gender="all"]').click();updateFilterCount()};
 updateFilterCount();
-['chips','priceChips','typeChips'].forEach(id=>{
+document.getElementById('genderChips').addEventListener('click',e=>{const b=e.target.closest('[data-gender]');if(!b)return;document.querySelectorAll('#genderChips .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');filterAndRender();updateFilterCount();});
+['chips','priceChips','typeChips','categoryChips'].forEach(id=>{
   document.getElementById(id).addEventListener('click',e=>{
     const ch=e.target.closest('.chip'); if(!ch)return;
     document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('active'));
@@ -1160,6 +1180,25 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
    }
   }catch(x){}
  },true);
+})();
+</script>
+<div class="update-nudge" id="catalogUpdateNudge"><span>Каталог обновился</span><button type="button" id="catalogUpdateBtn">Обновить</button></div>
+<script>
+(function(){
+  var nudge=document.getElementById('catalogUpdateNudge'),btn=document.getElementById('catalogUpdateBtn');
+  if(!nudge||!btn)return;
+  var signature='';
+  function sig(list){return JSON.stringify((list||[]).map(function(p){return [p.id,p.editedAt,p.price,p.stock,p.imgs&&p.imgs.length,p.name,p.category,p.gender]}));}
+  fetch('products.json?catalog_check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(list){signature=sig(list)}).catch(function(){});
+  setInterval(function(){
+    fetch('products.json?catalog_check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(list){
+      if(!Array.isArray(list))return;
+      var next=sig(list);
+      if(signature&&next!==signature)nudge.classList.add('show');
+      signature=next;
+    }).catch(function(){});
+  },120000);
+  btn.addEventListener('click',function(){location.reload()});
 })();
 </script>
 </body>

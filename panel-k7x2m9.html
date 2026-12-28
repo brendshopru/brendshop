@@ -214,6 +214,10 @@ h1{font-size:22px;font-weight:800}
       <div><label>Бренд (выберите из списка или впишите новый)</label><input id="fBrand" list="brands" placeholder="Tommy Hilfiger"></div>
       <div><label>Тип (выберите или впишите новый)</label><input id="fType" list="types" placeholder="Поло"></div>
     </div>
+    <div class="g2">
+      <div><label>Категория товара</label><select id="fCategory"><option value="clothing">Одежда и обувь</option><option value="watches">Часы</option><option value="glasses">Очки</option><option value="accessories">Аксессуары</option></select></div>
+      <div><label>Для кого</label><select id="fGender"><option value="unisex">Унисекс / не указано</option><option value="men">Мужское</option><option value="women">Женское</option></select></div>
+    </div>
     <datalist id="brands"></datalist><datalist id="types"></datalist>
     <div class="g2">
       <div><label>Размеры</label><input id="fSizes" placeholder="M, L, XL или 42, 43, 44"></div>
@@ -241,7 +245,7 @@ h1{font-size:22px;font-weight:800}
       </div>
     </div>
     <div class="char-required desc-required"><div class="char-required-title">Описание товара</div><div class="hint" style="margin-top:4px">Заполняй по готовому шаблону — на сайте каждая строка будет отдельным пунктом.</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sec sm" type="button" onclick="setDescTemplate('shoe')">Шаблон для обуви</button><button class="btn sec sm" type="button" onclick="setDescTemplate('clothes')">Шаблон для вещей</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sec sm" type="button" onclick="setDescTemplate('clothes')">Одежда</button><button class="btn sec sm" type="button" onclick="setDescTemplate('shoe')">Обувь</button><button class="btn sec sm" type="button" onclick="setDescTemplate('watch')">Часы</button><button class="btn sec sm" type="button" onclick="setDescTemplate('glasses')">Очки</button></div>
     </div>
     <textarea id="fDesc" rows="12" placeholder="Выбери шаблон выше и заполни значения после двоеточия."></textarea>
     <label>Ссылка на объявление Авито <span style="color:var(--muted);font-weight:500">(необязательно)</span></label>
@@ -391,7 +395,7 @@ function tab(t){
 function fillLists(){
   const u=k=>[...new Set(products.map(p=>p[k]).filter(Boolean))];
   const base={brands:['Tommy Hilfiger','Ralph Lauren','Lacoste','Autograph','Calvin Klein','Timberland','La Martina','DKNY','New Balance','Cerruti 1881','Bikkembergs','Tommy Jeans','Armani','Emporio Armani','Armani Exchange','Armani Jeans','Boss','Hugo','Polo Ralph Lauren','Nike','Adidas','Levi\'s','Diesel','Guess','Versace','Dolce & Gabbana','Moncler','The North Face','Stone Island','Fred Perry','Champion'],
-    types:['Поло','Футболка','Рубашка','Пуловер','Джемпер','Свитшот','Худи','Кофта','Лонгслив','Бомбер','Ветровка','Куртка','Пуховик','Парка','Пальто','Жилет','Костюм','Брюки','Джинсы','Шорты','Кроссовки','Кеды','Кепка','Шапка','Ремень','Носки','Сумка','Рюкзак','Аксессуар']};
+    types:['Поло','Футболка','Рубашка','Пуловер','Джемпер','Свитшот','Худи','Кофта','Лонгслив','Бомбер','Ветровка','Куртка','Пуховик','Парка','Пальто','Жилет','Костюм','Брюки','Джинсы','Шорты','Кроссовки','Кеды','Кепка','Шапка','Ремень','Носки','Сумка','Рюкзак','Часы','Очки','Аксессуар']};
   $('brands').innerHTML=[...new Set([...base.brands,...u('brand')])].map(x=>`<option value="${esc(x)}">`).join('');
   $('types').innerHTML=[...new Set([...base.types,...u('type')])].map(x=>`<option value="${esc(x)}">`).join('');
 }
@@ -411,7 +415,7 @@ function renderList(){
     return `<div class="row">
       <img loading="lazy" src="${esc(photoUrl(p.imgs&&p.imgs[0]))}" alt="" onclick="event.stopPropagation();openListPhotoViewer(${i})" style="cursor:pointer">
       <div class="meta"><div class="name">${esc(p.name)}${st}</div>
-        <div class="sub2">${esc(p.brand||'—')} · ${esc(p.type||'—')}</div>${p.editedAt?`<div class="edited">${esc(editedLabel(p.editedAt))}</div>`:''}${p.featured?'<div class="featured">★ В рекомендациях</div>': ''}
+        <div class="sub2">${esc(p.brand||'—')} · ${esc(p.type||'—')} · ${esc(({clothing:'Одежда и обувь',watches:'Часы',glasses:'Очки',accessories:'Аксессуары'})[p.category||'clothing'])} · ${esc(({men:'Мужское',women:'Женское',unisex:'Унисекс'})[p.gender||'unisex'])}</div>${p.editedAt?`<div class="edited">${esc(editedLabel(p.editedAt))}</div>`:''}${p.featured?'<div class="featured">★ В рекомендациях</div>': ''}
         <div class="pr">${p.oldPrice?`<s>${fmt(p.oldPrice)}</s>`:''}${fmt(p.price)}</div></div>
       <div class="acts">
         <button class="btn sm" onclick="openForm(${i})">Изменить</button>
@@ -433,6 +437,7 @@ function openForm(i){
   if(!formHistory){history.pushState({brendshopForm:true},'');formHistory=true;}
   $('formTitle').textContent=i==null?'Новый товар':'Изменить товар';
   $('fName').value=p.name||'';$('fBrand').value=p.brand||'';$('fType').value=p.type||'';
+  $('fCategory').value=p.category||'clothing';$('fGender').value=p.gender||'unisex';
   $('fPrice').value=p.price||'';$('fOld').value=p.oldPrice||'';$('fSizes').value=Array.isArray(p.sizes)?p.sizes.join(', '):'';$('fFeatured').checked=!!p.featured;$('fPriority').checked=!!p.priority;
   $('fStock').value=p.stock==null?1:p.stock;$('fAvitoUrl').value=p.avitoUrl||'';$('fMaterial').value=p.material||'';$('fColor').value=p.color||'';$('fSeason').value=p.season||'';$('fCondition').value=p.condition||'';$('fDesc').value=p.desc||p.description||p.descriptionText||(i==null?descTemplate(descTemplateType(p.type)):'' );
   const known=['','Новинка','Скидка','Хит продаж','Топ','Эксклюзив','Ограниченная серия','Последний размер'];
@@ -463,6 +468,37 @@ function descTemplate(type){
 По необходимости можно запросить замеры.
 Так же возможно сделать видео.
 Ещё больше моделей, размеров и цветов смотрите на нашем сайте.`;
+  if(type==='watch') return `Описание:
+Бренд:
+Модель / коллекция:
+Состояние:Новое с биркой
+Механизм:солнечный / кварцевый / автоматический
+Циферблат:
+Диаметр корпуса:43 мм
+Материал корпуса:нержавеющая сталь
+Стекло:сапфировое / минеральное
+Ремешок:
+Ширина ремешка:
+Водонепроницаемость:10 атм
+Функции:хронограф, календарь
+Комплект:коробка, бирка
+По необходимости можно запросить дополнительные фото и видео.`;
+  if(type==='glasses') return `Описание:
+Бренд:
+Модель:
+Пол:мужские / женские / унисекс
+Состояние:Новое
+Форма оправы:
+Материал оправы:
+Цвет оправы:
+Цвет линз:
+Материал линз:
+Защита UV:
+Ширина линзы:
+Ширина моста:
+Длина дужки:
+Комплект:футляр, салфетка
+По необходимости можно запросить дополнительные фото и видео.`;
   return `Описание:
 Цвет:
 Страна производитель:Вьетнам 🇻🇳
@@ -477,6 +513,8 @@ function descTemplate(type){
 function setDescTemplate(type){$('fDesc').value=descTemplate(type);$('fDesc').focus()}
 function descTemplateType(type){
   const t=String(type||'').toLowerCase();
+  if(['часы','watch'].some(x=>t.includes(x)))return 'watch';
+  if(['очки','sunglasses','glasses'].some(x=>t.includes(x)))return 'glasses';
   return ['кроссовки','кеды','обувь','ботинки','туфли','сапоги','мокасины','слипоны','сандалии','тапочки'].some(x=>t.includes(x))?'shoe':'clothes';
 }
 function badgeValue(){return $('fBadge').value==='__custom'?$('fBadgeCustom').value.trim():$('fBadge').value}
@@ -599,6 +637,7 @@ async function saveProduct(){
     // Характеристики необязательны: пустые поля не блокируют сохранение товара.
     const brand=$('fBrand').value.trim(),type=$('fType').value.trim(),sizes=$('fSizes').value.split(',').map(x=>x.trim()).filter(Boolean),material=$('fMaterial').value.trim(),color=$('fColor').value.trim(),season=$('fSeason').value.trim(),condition=$('fCondition').value.trim();
     const prod={id:editing==null?Date.now():products[editing].id,name,brand,type,
+      category:$('fCategory').value,gender:$('fGender').value,
       price,oldPrice:old,sizes,material,color,season,condition,featured:$('fFeatured').checked,priority:$('fPriority').checked,avitoUrl:$('fAvitoUrl').value.trim(),stock:Math.max(0,parseInt($('fStock').value,10)||0),badge:badgeValue(),desc:$('fDesc').value.trim(),description:$('fDesc').value.trim(),imgs,editedAt:new Date().toISOString()};
     const next=products.slice();
     if(editing==null) next.push(prod); else next[editing]=prod;

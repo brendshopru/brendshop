@@ -1094,6 +1094,8 @@
     "name": "Пуховик Tommy Jeans зелёный (50-52)",
     "brand": "Tommy Hilfiger",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 10260,
     "oldPrice": 11400,
     "sizes": [
@@ -1114,7 +1116,7 @@
       "images/1790605707321_03z89.jpg",
       "images/1790605710030_1dait.jpg"
     ],
-    "editedAt": "2026-10-07T06:27:58.936Z"
+    "editedAt": "2026-12-14T23:26:11.730Z"
   },
   {
     "id": 1790605360146,

@@ -907,6 +907,8 @@
     "name": "Пуховик Tommy Jeans синий 48-50",
     "brand": "Tommy Hilfiger",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 12150,
     "oldPrice": 13500,
     "sizes": [
@@ -927,7 +929,7 @@
       "images/1790612335005_9mbfk.jpg",
       "images/1790612549688_z9dma.jpg"
     ],
-    "editedAt": "2026-10-07T06:27:16.979Z"
+    "editedAt": "2026-12-14T23:31:54.993Z"
   },
   {
     "id": 1790606608877,

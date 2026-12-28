@@ -1964,7 +1964,7 @@
     "brand": "Ralph Lauren",
     "type": "Джемпер",
     "category": "clothing",
-    "gender": "men",
+    "gender": "women",
     "price": 9810,
     "oldPrice": 10900,
     "sizes": [],
@@ -1983,7 +1983,7 @@
       "images/1790598301982_2lf52.jpg",
       "images/1790598304808_i1rre.jpg"
     ],
-    "editedAt": "2026-12-14T22:33:20.153Z"
+    "editedAt": "2026-12-14T22:35:11.165Z"
   },
   {
     "id": 1790598166968,

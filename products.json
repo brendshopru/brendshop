@@ -774,6 +774,8 @@
     "name": "Пуховик Calvin Klein чёрный оригинал",
     "brand": "Calvin Klein",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 13900,
     "oldPrice": null,
     "sizes": [
@@ -794,7 +796,7 @@
       "images/1790613938862_mfoo7.jpg",
       "images/1790613941121_09nj8.jpg"
     ],
-    "editedAt": "2026-10-07T06:26:40.226Z"
+    "editedAt": "2026-12-14T23:42:56.717Z"
   },
   {
     "id": 1790613408161,

@@ -693,6 +693,8 @@
     "name": "Куртка шерпа New Balance оригинал",
     "brand": "New Balance",
     "type": "Куртка",
+    "category": "clothing",
+    "gender": "men",
     "price": 5400,
     "oldPrice": 6000,
     "sizes": [
@@ -713,7 +715,7 @@
       "images/1790615462987_d3j1v.jpg",
       "images/1790615465764_xvrqm.jpg"
     ],
-    "editedAt": "2026-10-07T07:21:40.022Z"
+    "editedAt": "2026-12-14T23:45:01.683Z"
   },
   {
     "id": 1790614547484,

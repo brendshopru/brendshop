@@ -1121,6 +1121,8 @@
     "name": "Пуховик Calvin Klein синий оригинал XL (50-56)",
     "brand": "Calvin Klein",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 13900,
     "oldPrice": null,
     "sizes": [],
@@ -1139,7 +1141,7 @@
       "images/1790605354719_17tib.jpg",
       "images/1790605357437_aw4v2.jpg"
     ],
-    "editedAt": "2026-10-07T06:28:04.138Z"
+    "editedAt": "2026-12-14T23:25:46.050Z"
   },
   {
     "id": 1790605178544,

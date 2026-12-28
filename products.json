@@ -720,6 +720,8 @@
     "name": "Пуховик Tommy Hilfiger темно-зеленый",
     "brand": "Tommy Hilfiger",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 13900,
     "oldPrice": null,
     "sizes": [
@@ -740,7 +742,7 @@
       "images/1790614542811_0555e.jpg",
       "images/1790614545279_8543p.jpg"
     ],
-    "editedAt": "2026-10-07T07:22:34.241Z"
+    "editedAt": "2026-12-14T23:43:35.777Z"
   },
   {
     "id": 1790614244959,

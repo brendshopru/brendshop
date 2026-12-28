@@ -1013,6 +1013,8 @@
     "name": "Пуховик Tommy Hilfiger чёрный оригинал",
     "brand": "Tommy Hilfiger",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 13410,
     "oldPrice": 14900,
     "sizes": [
@@ -1033,7 +1035,7 @@
       "images/1790606034110_higl7.jpg",
       "images/1790606037081_6ddg6.jpg"
     ],
-    "editedAt": "2026-10-07T07:23:21.105Z"
+    "editedAt": "2026-12-14T23:29:14.123Z"
   },
   {
     "id": 1790605945345,

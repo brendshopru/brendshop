@@ -1040,6 +1040,8 @@
     "name": "Пуховик Calvin Klein оригинал бежевый",
     "brand": "Calvin Klein",
     "type": "Пуховик",
+    "category": "clothing",
+    "gender": "men",
     "price": 13050,
     "oldPrice": 14500,
     "sizes": [
@@ -1060,7 +1062,7 @@
       "images/1790605940488_5pem0.jpg",
       "images/1790605943186_glmmc.jpg"
     ],
-    "editedAt": "2026-10-07T06:27:47.399Z"
+    "editedAt": "2026-12-14T23:28:31.086Z"
   },
   {
     "id": 1790605827503,
